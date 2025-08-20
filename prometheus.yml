@@ -1,0 +1,10 @@
+global:
+  scrape_interval: 5s
+
+scrape_configs:
+  - job_name: "nestjs"
+    static_configs:
+      - targets: ["host.docker.internal:3000"] # Your NestJS app /metrics
+    metrics_path: /api/v1/metrics
+    authorization:
+      credentials: "my-secret-token"
